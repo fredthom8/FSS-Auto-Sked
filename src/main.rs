@@ -1,11 +1,15 @@
 mod func;
 
+use std::io;
+use std::io::Write;
+
 fn main() {
     println!("Welcome to the ATSAC autosked tool.");
 
     let mut nb_fss_temp: u8;
     loop {
-        println!("Enter how many FSS on the schedule excluding the Team Supervisor: ");
+        print!("Enter how many FSS on the schedule excluding the Team Supervisor: ");
+        io::stdout().flush().unwrap();
         nb_fss_temp = func::read_int_i8();
         if nb_fss_temp < 5 || nb_fss_temp > 16
         {
