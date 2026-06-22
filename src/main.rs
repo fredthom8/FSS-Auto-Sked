@@ -1,5 +1,5 @@
 mod utilities;
-mod data_types;
+mod data;
 
 use std::io;
 use std::io::Write;
