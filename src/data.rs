@@ -1,22 +1,21 @@
-struct Shift{
+pub struct Shift{
     shift_name: String,
     start_time: u16,
     end_time: u16,
-    shift_length: f32,
 }
 
-struct Sequence{
+pub struct Sequence{
     shift_type: ShiftType,
     seq_length: u8,
     leading_off: u8,
     trailing_off: u8,
 }
 
-struct Schedule{
-    station_name: String,
-    nb_fss: u8,
-    nb_weeks: u8,
-    shift_length: ShiftLength,
+pub struct Schedule{
+    pub station_name: String,
+    pub nb_fss: u8,
+    pub nb_weeks: u8,
+    pub shift_length: ShiftLength,
 }
 
 pub enum ShiftType{
@@ -32,7 +31,7 @@ pub enum ShiftLength {
 }
 
 impl ShiftLength {
-    fn name(&self) -> &'static str {
+    pub fn name(&self) -> &'static str {
         match self {
             ShiftLength::SevenThirty => "Seven hours thirty minutes",
             ShiftLength::NineTwentyTwo => "Nine hours twenty two minutes",
@@ -41,7 +40,7 @@ impl ShiftLength {
         }
     }
 
-    fn hours(&self) -> f32 {
+    pub fn hours(&self) -> f32 {
         match self {
             ShiftLength::SevenThirty => 7.5,
             ShiftLength::NineTwentyTwo => 9.375,
@@ -49,4 +48,15 @@ impl ShiftLength {
             ShiftLength::Twelve => 12.0,
         }
     }
+
+    pub fn all() -> Vec<ShiftLength> {
+        vec![
+            ShiftLength::SevenThirty,
+            ShiftLength::NineTwentyTwo,
+            ShiftLength::TenFortyTwo,
+            ShiftLength::Twelve,
+        ]
+    }
+
+
 }

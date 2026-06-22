@@ -1,6 +1,7 @@
 use std::io;
+use crate::data::ShiftLength;
 
-pub fn read_int_i8() -> u8 {
+pub fn read_int_u8() -> u8 {
     loop {
         let mut input = String::new();
         io::stdin()
@@ -19,3 +20,10 @@ pub fn get_nb_weeks(nb_fss: u8) -> u8 {
     else {nb_fss * 2}
 }
 
+pub fn get_shift_length() -> ShiftLength {
+    let possible_shift_length: Vec<ShiftLength> = Vec::new();
+    for
+
+    println!("The possible shift lengths are : {}", ShiftLength::Twelve.name());
+    ShiftLength::Twelve
+}
